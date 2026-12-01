@@ -69,7 +69,10 @@ const goodreadsUrlShelf = 'https://www.goodreads.com/review/list'
         v: 2,
         page: currentPage,
         per_page: resultsPerPage
-      }).accept('xml')
+      })
+        .accept('xml')
+        // CloudFront rejects superagent's default User-Agent with a 403
+        .set('User-Agent', 'Mozilla/5.0 (compatible; bookshelf; +https://github.com/gnclmorais/bookshelf)')
 
       body = JSON.parse(parser.toJson(res.body.toString('utf8')))
       body = decodeObject(body)
@@ -148,5 +151,6 @@ const goodreadsUrlShelf = 'https://www.goodreads.com/review/list'
     })
   } catch (err) {
     console.log('Error:', err)
+    process.exitCode = 1
   }
 })()
