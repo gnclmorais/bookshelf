@@ -1,43 +1,16 @@
 // Get access to credentials
 require('dotenv').config()
 
-const superagent = require('superagent')
-const parser = require('xml2json')
 const pug = require('pug')
 const R = require('ramda')
 const fs = require('fs')
 
-// Decode HTML entities
-const decodeHtmlEntities = (str) => {
-  if (typeof str !== 'string') return str
-  return str
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (match, dec) => String.fromCharCode(dec))
-    .replace(/&#x([0-9a-f]+);/gi, (match, hex) => String.fromCharCode(parseInt(hex, 16)))
-}
-
-// Recursively decode HTML entities in an object
-const decodeObject = (obj) => {
-  if (typeof obj === 'string') {
-    return decodeHtmlEntities(obj)
-  } else if (Array.isArray(obj)) {
-    return obj.map(decodeObject)
-  } else if (typeof obj === 'object' && obj !== null) {
-    const decoded = {}
-    for (const key in obj) {
-      decoded[key] = decodeObject(obj[key])
-    }
-    return decoded
-  }
-  return obj
-}
-
-// 'Get the books on a members shelf'
-// https://goodreads.com/api/index#reviews.list
+// Hardcover GraphQL API
+// https://docs.hardcover.app/api/getting-started/
+const hardcoverUrl = 'https://api.hardcover.app/v1/graphql'
+const hardcoverToken = process.env.HARDCOVER_TOKEN
+const READ_STATUS_ID = 3 // 1: want to read, 2: currently reading, 3: read
+const resultsPerPage = 100
 
 const yearMonthDay = (date) => {
   const year = date.getFullYear()
@@ -47,74 +20,95 @@ const yearMonthDay = (date) => {
   return `${year}-${month}-${day}`
 }
 
-const goodreadsKey = process.env.GOODREADS_KEY
-const goodreadsUser = process.env.GOODREADS_USER
-const goodreadsShelf = process.env.GOODREADS_SHELF
-const goodreadsUrlShelf = 'https://www.goodreads.com/review/list'
+const booksQuery = `
+  query ReadBooks($status: Int!, $limit: Int!, $offset: Int!) {
+    me {
+      user_books(
+        where: { status_id: { _eq: $status } }
+        order_by: [{ last_read_date: desc_nulls_last }, { id: desc }]
+        limit: $limit
+        offset: $offset
+      ) {
+        rating
+        last_read_date
+        date_added
+        book {
+          id
+          title
+          slug
+          contributions(where: { contribution: { _in: ["Author", "Writer"] } }) {
+            author { name }
+          }
+        }
+        edition { isbn_13 isbn_10 }
+      }
+    }
+  }
+`
+
+const hardcover = async (query, variables) => {
+  const res = await fetch(hardcoverUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${hardcoverToken}`,
+      'User-Agent': 'bookshelf (+https://github.com/gnclmorais/bookshelf)'
+    },
+    body: JSON.stringify({ query, variables })
+  })
+
+  const text = await res.text()
+  if (!res.ok) {
+    throw new Error(`Hardcover responded ${res.status}: ${text.slice(0, 500)}`)
+  }
+
+  const body = JSON.parse(text)
+  if (body.errors || body.error) {
+    throw new Error(`Hardcover error: ${JSON.stringify(body.errors || body)}`)
+  }
+
+  return body.data
+}
+
+const fetchReadBooks = async () => {
+  let books = []
+  let page
+
+  for (let offset = 0; ; offset += resultsPerPage) {
+    const data = await hardcover(booksQuery, {
+      status: READ_STATUS_ID,
+      limit: resultsPerPage,
+      offset
+    })
+    page = data.me[0].user_books
+    books = books.concat(page)
+    console.log(`Fetched ${books.length} books so far`)
+
+    if (page.length < resultsPerPage) return books
+  }
+}
 
 ;(async () => {
   try {
-    let currentPage = 1
-    const resultsPerPage = 100 // default 20, can go up to 100
+    if (!hardcoverToken) throw new Error('HARDCOVER_TOKEN is not set')
 
-    let res, body, response, shelf
-    let books = []
-    let end, total
-
-    do {
-      res = await superagent.get(goodreadsUrlShelf).query({
-        key: goodreadsKey,
-        id: goodreadsUser,
-        shelf: goodreadsShelf,
-        v: 2,
-        page: currentPage,
-        per_page: resultsPerPage
-      })
-        .accept('xml')
-        // CloudFront rejects superagent's default User-Agent with a 403
-        .set('User-Agent', 'Mozilla/5.0 (compatible; bookshelf; +https://github.com/gnclmorais/bookshelf)')
-
-      body = JSON.parse(parser.toJson(res.body.toString('utf8')))
-      body = decodeObject(body)
-      response = body.GoodreadsResponse
-
-      shelf = response.reviews
-      books = books.concat(shelf.review)
-
-      ;({ end, total } = shelf)
-      currentPage += 1
-      console.log(`end: ${end}, total: ${total}`)
-
-      // `end` and `total` are strings, so cast them we must
-    } while (Number(end) < Number(total))
-
-    const getName = R.pluck('name')
-    const getAuthorsNames = R.compose(R.values, getName)
-
-    const validIsbnOrNothing = maybeIsbn => {
-      return isNaN(Number(maybeIsbn)) ? null : maybeIsbn
-    }
+    const books = await fetchReadBooks()
 
     // relevant book structure:
-    const bookDigest = (bookObj) => {
-      const book = bookObj.book
-      const findDate = R.ifElse(
-        R.compose(R.is(String), R.prop('read_at')),
-        R.prop('read_at'),
-        R.prop('date_added')
-      )
-      const date = findDate(bookObj)
-      const yearRead = date ? Number(date.slice(-4)) : null
+    const bookDigest = (userBook) => {
+      const { book, edition } = userBook
+      const date = userBook.last_read_date || userBook.date_added
+      const yearRead = date ? Number(date.slice(0, 4)) : null
 
       return ({
-        id: book.id.$t,
-        isbn: validIsbnOrNothing(book.isbn),
+        id: book.id,
+        isbn: edition ? (edition.isbn_13 || edition.isbn_10) : null,
         title: book.title,
-        title_without_series: book.title_without_series,
-        image_url: book.image_url,
-        link: book.link,
-        rating: bookObj.rating,
-        authors: getAuthorsNames(book.authors),
+        title_without_series: book.title,
+        link: `https://hardcover.app/books/${book.slug}`,
+        // Hardcover allows half stars (e.g. 4.5); the page highlights 5s
+        rating: userBook.rating ? String(userBook.rating) : '0',
+        authors: R.uniq(book.contributions.map(c => c.author.name)),
         year: yearRead
       })
     }
@@ -144,11 +138,8 @@ const goodreadsUrlShelf = 'https://www.goodreads.com/review/list'
       pretty: true
     })
 
-    fs.writeFile('index.html', html, function (err) {
-      if (err) return console.log(err)
-
-      console.log('The file was saved!')
-    })
+    fs.writeFileSync('index.html', html)
+    console.log('The file was saved!')
   } catch (err) {
     console.log('Error:', err)
     process.exitCode = 1

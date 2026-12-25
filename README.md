@@ -7,7 +7,7 @@ Just kidding.
 
 ## About
 
-This project runs once a week, fetches my [Goodreads profile][2] and generates [a page][1] with its content. Inspired by [Frank Chimero][0], but since I’m not as good of a designer as he is, I put my effort into automating it.
+This project runs once a week, fetches my [Hardcover profile][2] and generates [a page][1] with its content. Inspired by [Frank Chimero][0], but since I’m not as good of a designer as he is, I put my effort into automating it.
 
 
 ## Goals
@@ -23,13 +23,9 @@ I’ve looked into a few tools to put this together, but I soon realised that no
 npm install
 npm start
 ```
-**Before** running the application, make sure you have these variables set (you can use a `.env` file for it, since I’m using [`dotenv`](https://github.com/motdotla/dotenv)):
-- `GOODREADS_KEY`  
-  As usual for APIs, you’ll need a [Goodreads key](https://www.goodreads.com/api/keys)
-- `GOODREADS_SHELF`  
-  A string of the shelf you walk to look at (mine’s `'read'`)
-- `GOODREADS_USER`  
-  Whenever you’re on your Goodreads profile, your ID will be the numeric part at `https://www.goodreads.com/user/show/12345678-something`
+**Before** running the application, make sure you have this variable set (you can use a `.env` file for it, since I’m using [`dotenv`](https://github.com/motdotla/dotenv)):
+- `HARDCOVER_TOKEN`  
+  A [Hardcover personal access token](https://hardcover.app/account/api) with the `read:library` and `read:me` scopes. The page lists every book on your “Read” shelf, grouped by the year you last read it.
 
 Check `package.json` for all the available commands, under the `"scripts"` key.
 
@@ -51,7 +47,7 @@ Check `package.json` for all the available commands, under the `"scripts"` key.
 
 [0]: https://frankchimero.com/reading/
 [1]: https://gnclmorais.github.io/bookshelf
-[2]: https://goodreads.com/gnclmorais
+[2]: https://hardcover.app/@gnclmorais
 [3]: https://github.com/sdras/awesome-actions
 [4]: https://codeburst.io/storing-weather-data-daily-using-github-actions-c2b0ed513ca6
 [5]: https://help.github.com/en/actions/configuring-and-managing-workflows/using-environment-variables
