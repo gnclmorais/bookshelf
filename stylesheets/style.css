@@ -41,10 +41,12 @@ ul {
     margin-left: 25px;
   }
 }
-li[data-rating="5"] {
+li[data-rating="5"],
+li[data-rating="4.5"] {
   position: relative;
 }
-li[data-rating="5"]::before {
+li[data-rating="5"]::before,
+li[data-rating="4.5"]::before {
   position: absolute;
   color: var(--font-colour-body);
   content: '➺';
