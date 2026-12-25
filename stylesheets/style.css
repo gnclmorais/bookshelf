@@ -1,15 +1,17 @@
 :root {
   --font-size-base: 20px;
-  --font-colour-body: teal;
+  --font-colour-body: #4F2C1C;
+  --body-background: #EFE7DD;
   --max-width: 800px;
-  --marker-colour: pink;
+  --marker-colour: teal;
 }
 
 body {
-  font-family: 'Lora', serif;
+  font-family: 'Figtree', serif;
   font-size: var(--font-size-base);
-  font-display: fallback;
+  font-weight: 300;
   color: var(--font-colour-body);
+  background-color: var(--body-background);
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 10px;
@@ -66,12 +68,12 @@ li + li {
   /* https://speckyboy.com/underline-text-effects-css */
   background-image: linear-gradient(var(--marker-colour), var(--marker-colour));
   background-repeat: no-repeat;
-  background-size: 100% 0.1em;
-  background-position: 0 88%;
+  background-size: 100% 0.05em;
+  background-position: 0 90%;
   transition: background-size 0.2s ease-in;
 }
 .highlight:hover {
-  background-size: 100% 88%;
+  background-size: 100% 90%;
 }
 
 .footnotes {

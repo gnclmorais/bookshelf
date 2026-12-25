@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "serve": "npx serve . && open index.html",
+    "serve": "npx serve .",
     "lint": "standard"
   },
   "repository": {
