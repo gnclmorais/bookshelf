@@ -18,12 +18,10 @@ jobs:
         node-version-file: '.nvmrc'
     - run: npm install
     - run: npm run build --if-present
-    - name: Creates a bookshelf based on Goodreads data
+    - name: Creates a bookshelf based on Hardcover data
       run: npm start
       env:
-        GOODREADS_KEY: ${{ secrets.GOODREADS_KEY }}
-        GOODREADS_USER: ${{ secrets.GOODREADS_USER }}
-        GOODREADS_SHELF: ${{ secrets.GOODREADS_SHELF }}
+        HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
     - name: Commits generated bookshelf to GitHub pages
       env:
         GIT_OWNER_EMAIL: ${{ secrets.GIT_OWNER_EMAIL }}

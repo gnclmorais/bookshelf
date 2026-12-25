@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "serve": "npx serve . && open index.html",
+    "serve": "npx serve .",
     "lint": "standard"
   },
   "repository": {
@@ -13,6 +13,7 @@
     "url": "git+https://github.com/gnclmorais/bookshelf.git"
   },
   "keywords": [
+    "hardcover",
     "goodreads",
     "books"
   ],
@@ -25,9 +26,7 @@
   "dependencies": {
     "dotenv": "^16.4.7",
     "pug": "^3.0.2",
-    "ramda": "^0.30.1",
-    "superagent": "^10.1.1",
-    "xml2json": "^0.7.1"
+    "ramda": "^0.30.1"
   },
   "devDependencies": {
     "standard": "^17.1.2"
