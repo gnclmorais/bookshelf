@@ -72,10 +72,10 @@ li + li {
   background-repeat: no-repeat;
   background-size: 100% 0.05em;
   background-position: 0 90%;
-  transition: background-size 0.2s ease-in;
+  transition: background-size 0.1s ease-in;
 }
 .highlight:hover {
-  background-size: 100% 90%;
+  background-size: 100% 0.1em;
 }
 
 .footnotes {
