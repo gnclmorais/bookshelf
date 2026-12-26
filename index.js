@@ -36,7 +36,8 @@ const booksQuery = `
           id
           title
           slug
-          contributions(where: { contribution: { _in: ["Author", "Writer"] } }) {
+          contributions(where: { contribution: { _in: ["Author", "Writer", "Editor"] } }) {
+            contribution
             author { name }
           }
         }
@@ -100,6 +101,13 @@ const fetchReadBooks = async () => {
       const date = userBook.last_read_date || userBook.date_added
       const yearRead = date ? Number(date.slice(0, 4)) : null
 
+      // Anthologies may only list an editor; credit editors only in that case
+      const [editors, writers] = R.partition(
+        c => c.contribution === 'Editor',
+        book.contributions
+      )
+      const credited = writers.length ? writers : editors
+
       return ({
         id: book.id,
         isbn: edition ? (edition.isbn_13 || edition.isbn_10) : null,
@@ -108,7 +116,8 @@ const fetchReadBooks = async () => {
         link: `https://hardcover.app/books/${book.slug}`,
         // Hardcover allows half stars (e.g. 4.5); the page highlights 5s
         rating: userBook.rating ? String(userBook.rating) : '0',
-        authors: R.uniq(book.contributions.map(c => c.author.name)),
+        authors: R.uniq(credited.map(c => c.author.name)),
+        edited: !writers.length && editors.length > 0,
         year: yearRead
       })
     }

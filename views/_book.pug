@@ -3,8 +3,9 @@ mixin book(book)
     a.highlight(href=book.link)= book.title_without_series
     |
     |
-    span.by by
-    |
-    |
-    each author in book.authors
-      span.author= author
+    if book.authors.length
+      span.by= book.edited ? 'edited by' : 'by'
+      |
+      |
+      each author in book.authors
+        span.author= author
