@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Some description">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bookshelf</title>
+    <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;📚&lt;/text&gt;&lt;/svg&gt;">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Chivo:600&amp;display=swap&amp;text=My%20bookshelf1234567890Blog,GitHub,TwitterCheck%20out%20the%20code">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Figtree&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Chivo:600&amp;display=swap&amp;text=My%20bookshelf1234567890Blog,GitHub,TwitterCheck%20out%20the%20code" media="print" onload="this.media=&quot;all&quot;">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Figtree&amp;display=swap" media="print" onload="this.media=&quot;all&quot;">
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Chivo:600&amp;display=swap&amp;text=My%20bookshelf1234567890Blog,GitHub,TwitterCheck%20out%20the%20code">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Figtree&amp;display=swap">
+    </noscript>
+    <style>:root {
+  --font-size-base: 20px;
+  --font-colour-body: #4F2C1C;
+  --body-background: #EFE7DD;
+  --max-width: 800px;
+  --marker-colour: teal;
+}
+
+body {
+  font-family: 'Figtree', serif;
+  font-size: var(--font-size-base);
+  font-weight: 300;
+  color: var(--font-colour-body);
+  background-color: var(--body-background);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+h1,
+h2 {
+  font-family: 'Chivo', serif;
+}
+
+h2 {
+  margin: 2rem 0 0.5em;
+}
+
+p {
+  line-height: 2rem;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (max-width: 900px) {
+  li {
+    margin-left: 25px;
+  }
+}
+li[data-rating="5"],
+li[data-rating="4.5"] {
+  position: relative;
+}
+li[data-rating="5"]::before,
+li[data-rating="4.5"]::before {
+  position: absolute;
+  color: var(--font-colour-body);
+  content: '➺';
+  color: var(--marker-colour);
+  left: -25px;
+}
+
+li + li {
+  margin-top: 0.5rem;
+}
+
+.by,
+.author {
+  color: grey;
+}
+
+.highlight {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  /* https://speckyboy.com/underline-text-effects-css */
+  background-image: linear-gradient(var(--marker-colour), var(--marker-colour));
+  background-repeat: no-repeat;
+  background-size: 100% 0.05em;
+  background-position: 0 90%;
+  transition: background-size 0.1s ease-in;
+}
+.highlight:hover {
+  background-size: 100% 0.1em;
+}
+
+.footnotes {
+  margin: 3rem 0;
+  position: relative;
+}
+.footnotes::before {
+  content: '☙';
+  display: block;
+  color: var(--marker-colour);
+  text-align: center;
+  left: 0;
+  right: 0;
+  margin: 5rem 0;
+}
+
+.footnotes__link,
+.footnotes__link:visited {
+  color: grey;
+  text-decoration: none;
+}
+.footnotes__link:hover {
+  color: var(--marker-colour);
+}
+
+.footer {
+  font-family: 'Chivo', serif;
+  margin: 5rem 0 3rem;
+  color: var(--marker-colour);
+}
+
+.footer__link {
+  color: var(--font-colour-body);
+}
+
+/** Utils */
+
+.pull-right {
+  float: right;
+}
+
+.marker-highlight {
+  color: var(--marker-colour);
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>My bookshelf</h1>
+    </header>
+    <main>
+      <p>This is a collection of what I’ve read<sup><a class="footnotes__link" id="r1" href="#fn1">[1]</a></sup>
+        over the past years, automatically generated from my
+        <a class="highlight" href="https://hardcover.app/@gnclmorais">Hardcover profile</a>. Entries indicated by
+        <span class="marker-highlight">➺</span>
+        are books I strongly advise.
+      </p>
+      <p>Last updated on
+        <time class="timestamp marker-highlight" datetime="2026-12-26">2026-12-26</time>.
+      </p>
+      <h2>2026</h2>
+      <ul>
+        <li class="book" data-rating="2" data-isbn="9781501196867"><a class="highlight" href="https://hardcover.app/books/things-my-son-needs-to-know-about-the-world">Things My Son Needs to Know About The World</a>
+          <span class="by">by</span>
+          <span class="author">Fredrik Backman</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780743480338"><a class="highlight" href="https://hardcover.app/books/the-will-to-change">The Will to Change: Men, Masculinity, and Love</a>
+          <span class="by">by</span>
+          <span class="author">bell hooks</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780356522494"><a class="highlight" href="https://hardcover.app/books/long-live-evil">Long Live Evil</a>
+          <span class="by">by</span>
+          <span class="author">Sarah Rees Brennan</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781473619395"><a class="highlight" href="https://hardcover.app/books/the-conscious-parent-transforming-ourselves-empowering-our-children">The Conscious Parent: Transforming Ourselves, Empowering Our Children</a>
+          <span class="by">by</span>
+          <span class="author">Shefali Tsabary</span>
+        </li>
+        <li class="book" data-rating="0" data-isbn="9780446691437"><a class="highlight" href="https://hardcover.app/books/the-war-of-art">The War of Art: Break Through the Blocks and Win Your Inner Creative Battles</a>
+          <span class="by">by</span>
+          <span class="author">Steven Pressfield</span>
+        </li>
+        <li class="book" data-rating="0" data-isbn="9781534399136"><a class="highlight" href="https://hardcover.app/books/saga-vol-11-2023">Saga, Vol. 11</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781907974489"><a class="highlight" href="https://hardcover.app/books/do-inhabit">Do Inhabit: Style your space for a creative and considered life.</a>
+          <span class="by">by</span>
+          <span class="author">Sue Fan</span><span class="author">Danielle Quigley</span>
+        </li>
+      </ul>
+      <h2>2025</h2>
+      <ul>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/simplicity-parenting-using-the-extraordinary-power-of-less-to-raise-calmer-happier-and-more-secure-kids-using-the-extraordinary-power-of-less-to-raise-calmer-happier-and-more-secure-kids-2009">Simplicity Parenting: Using the Extraordinary Power of Less to Raise Calmer, Happier, and More Secure Kids</a>
+          <span class="by">by</span>
+          <span class="author">Kim John Payne</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781982149673"><a class="highlight" href="https://hardcover.app/books/hunt-gather-parent">Hunt, Gather, Parent</a>
+          <span class="by">by</span>
+          <span class="author">Michaeleen Doucleff</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780006275190"><a class="highlight" href="https://hardcover.app/books/awareness-1990">Awareness</a>
+          <span class="by">by</span>
+          <span class="author">Anthony DeMello</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781784709662"><a class="highlight" href="https://hardcover.app/books/the-antidote">The Antidote: Happiness for People Who Can't Stand Positive Thinking</a>
+          <span class="by">by</span>
+          <span class="author">Oliver Burkeman</span>
+        </li>
+      </ul>
+      <h2>2024</h2>
+      <ul>
+        <li class="book" data-rating="5"><a class="highlight" href="https://hardcover.app/books/the-body">The Body: A Guide for Occupants</a>
+          <span class="by">by</span>
+          <span class="author">Bill Bryson</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781784704001"><a class="highlight" href="https://hardcover.app/books/four-thousand-weeks-time-and-how-to-use-it-2021">Four Thousand Weeks: Time and How to Use It</a>
+          <span class="by">by</span>
+          <span class="author">Oliver Burkeman</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/do-good-get-paid">Do Good, Get Paid: How to Make a Difference in Your Day Job</a>
+          <span class="by">by</span>
+          <span class="author">Natalie Fee</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781786277664"><a class="highlight" href="https://hardcover.app/books/how-to-save-the-world-for-free-2019">How to Save the World For Free</a>
+          <span class="by">by</span>
+          <span class="author">Natalie Fee</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780345816023"><a class="highlight" href="https://hardcover.app/books/12-rules-for-life-an-antidote-to-chaos">12 Rules for Life: An Antidote to Chaos</a>
+          <span class="by">by</span>
+          <span class="author">Jordan B. Peterson</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781593155827"><a class="highlight" href="https://hardcover.app/books/no-excuses-the-power-of-self-discipline">No Excuses!: The Power of Self-Discipline</a>
+          <span class="by">by</span>
+          <span class="author">Brian Tracy</span>
+        </li>
+        <li class="book" data-rating="2"><a class="highlight" href="https://hardcover.app/books/the-expectant-dads-survival-guide-everything-you-need-to-know-about-pregnancy-birth-and-beyond">The Expectant Dad's Survival Guide: Everything You Need to Know About Pregnancy, Birth, and Beyond</a>
+          <span class="by">by</span>
+          <span class="author">Rob Kemp</span>
+        </li>
+      </ul>
+      <h2>2023</h2>
+      <ul>
+        <li class="book" data-rating="3" data-isbn="9781473663176"><a class="highlight" href="https://hardcover.app/books/baby-food-matters">Baby Food Matters: What science says about how to give your child healthy eating habits for life</a>
+          <span class="by">by</span>
+          <span class="author">Clare Llewellyn</span><span class="author">Hayley Syrad</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781534323346"><a class="highlight" href="https://hardcover.app/books/saga-vol-10-71d79e19-398b-4726-85d3-955012bb1e2d">Saga, Vol. 10</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781473231078"><a class="highlight" href="https://hardcover.app/books/blood-of-elves">Blood of Elves</a>
+          <span class="by">by</span>
+          <span class="author">Andrzej Sapkowski</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781784754778"><a class="highlight" href="https://hardcover.app/books/how-not-to-hate-your-husband-after-kids">How Not to Hate Your Husband After Kids</a>
+          <span class="by">by</span>
+          <span class="author">Jancee Dunn</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781409177920"><a class="highlight" href="https://hardcover.app/books/expecting-better">Expecting Better: Why the Conventional Pregnancy Wisdom is Wrong - and What You Really Need to Know</a>
+          <span class="by">by</span>
+          <span class="author">Emily Oster</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780525559252"><a class="highlight" href="https://hardcover.app/books/cribsheet">Cribsheet</a>
+          <span class="by">by</span>
+          <span class="author">Emily Oster</span>
+        </li>
+      </ul>
+      <h2>2022</h2>
+      <ul>
+        <li class="book" data-rating="4" data-isbn="9780525538592"><a class="highlight" href="https://hardcover.app/books/stillness-is-the-key">Stillness is the Key</a>
+          <span class="by">by</span>
+          <span class="author">Ryan Holiday</span>
+        </li>
+        <li class="book" data-rating="0" data-isbn="9781565853713"><a class="highlight" href="https://hardcover.app/books/how-to-listen-to-and-understand-great-music">How to Listen to and Understand Great Music</a>
+          <span class="by">by</span>
+          <span class="author">Robert Greenberg</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/heroes">Heroes: The Greek Myths Reimagined</a>
+          <span class="by">by</span>
+          <span class="author">Stephen Fry</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780718188726"><a class="highlight" href="https://hardcover.app/books/mythos">Mythos: The Greek Myths Retold</a>
+          <span class="by">by</span>
+          <span class="author">Stephen Fry</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781594634925"><a class="highlight" href="https://hardcover.app/books/the-art-of-gathering">The Art of Gathering: How We Meet and Why It Matters</a>
+          <span class="by">by</span>
+          <span class="author">Priya Parker</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781623365929"><a class="highlight" href="https://hardcover.app/books/work-clean">Work Clean: The Life-Changing Power of Mise-En-Place to Organize Your Life, Work and Mind</a>
+          <span class="by">by</span>
+          <span class="author">Dan Charnas</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780804137393"><a class="highlight" href="https://hardcover.app/books/essentialism">Essentialism: The Disciplined Pursuit Of Less</a>
+          <span class="by">by</span>
+          <span class="author">Greg McKeown</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780525572435"><a class="highlight" href="https://hardcover.app/books/make-time">Make Time: How to focus on what matters every day</a>
+          <span class="by">by</span>
+          <span class="author">Jake Knapp</span><span class="author">John Zeratsky</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780735217553"><a class="highlight" href="https://hardcover.app/books/the-scout-mindset">The Scout Mindset: The Perils of Defensive Thinking and How to Be Right More Often</a>
+          <span class="by">by</span>
+          <span class="author">Julia Galef</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781582881140"><a class="highlight" href="https://hardcover.app/books/the-selfish-gene">The Selfish Gene</a>
+          <span class="by">by</span>
+          <span class="author">Richard Dawkins</span>
+        </li>
+      </ul>
+      <h2>2021</h2>
+      <ul>
+        <li class="book" data-rating="3" data-isbn="9781591844518"><a class="highlight" href="https://hardcover.app/books/start-with-why">Start With Why: How Great Leaders Inspire Everyone to Take Action</a>
+          <span class="by">by</span>
+          <span class="author">Simon Sinek</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780956174062"><a class="highlight" href="https://hardcover.app/books/a-practical-guide-to-information-architecture">A Practical Guide to Information Architecture</a>
+          <span class="by">by</span>
+          <span class="author">Donna Spencer</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781784705374"><a class="highlight" href="https://hardcover.app/books/men-without-women">Men Without Women</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780307887894"><a class="highlight" href="https://hardcover.app/books/the-lean-startup">The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses</a>
+          <span class="by">by</span>
+          <span class="author">Eric Ries</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781534308374"><a class="highlight" href="https://hardcover.app/books/saga-vol-9">Saga, Vol. 9</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781534303492"><a class="highlight" href="https://hardcover.app/books/saga-vol-8">Saga, Vol. 8</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781534300606"><a class="highlight" href="https://hardcover.app/books/saga-vol-7-2017">Saga, Vol. 7</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781632154385"><a class="highlight" href="https://hardcover.app/books/saga-vol-5">Saga, Vol. 5</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781632150776"><a class="highlight" href="https://hardcover.app/books/saga-vol-4-2014">Saga, Vol. 4</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9783864251894"><a class="highlight" href="https://hardcover.app/books/saga-vol-3">Saga, Vol. 3</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781607066927"><a class="highlight" href="https://hardcover.app/books/saga-vol-2">Saga, Vol. 2</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781607066019"><a class="highlight" href="https://hardcover.app/books/saga-vol-1">Saga, Vol. 1</a>
+          <span class="by">by</span>
+          <span class="author">Brian K. Vaughan</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781953953339"><a class="highlight" href="https://hardcover.app/books/an-elegant-puzzle">An Elegant Puzzle: Systems of Engineering Management</a>
+          <span class="by">by</span>
+          <span class="author">Will Larson</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780241976579"><a class="highlight" href="https://hardcover.app/books/emotional-agility">Emotional Agility: Get Unstuck, Embrace Change, and Thrive in Work and Life</a>
+          <span class="by">by</span>
+          <span class="author">Susan  David</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781408839973"><a class="highlight" href="https://hardcover.app/books/the-silk-roads">The Silk Roads: A New History of the World</a>
+          <span class="by">by</span>
+          <span class="author">Peter Frankopan</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780300152081"><a class="highlight" href="https://hardcover.app/books/a-little-history-of-philosophy">A Little History of Philosophy</a>
+          <span class="by">by</span>
+          <span class="author">Nigel Warburton</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/radical-candor">Radical Candor: Be a Kick-Ass Boss Without Losing Your Humanity</a>
+          <span class="by">by</span>
+          <span class="author">Kim Malone Scott</span><span class="author">Kim Scott</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780340943755"><a class="highlight" href="https://hardcover.app/books/mating-in-captivity">Mating in Captivity: Unlocking Erotic Intelligence</a>
+          <span class="by">by</span>
+          <span class="author">Esther Perel</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781489440655"><a class="highlight" href="https://hardcover.app/books/the-courage-to-be-disliked">The Courage to Be Disliked</a>
+          <span class="by">by</span>
+          <span class="author">Ichiro Kishimi</span><span class="author">Fumitake Koga</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781446608111"><a class="highlight" href="https://hardcover.app/books/stoic-spiritual-exercises">Stoic Spiritual Exercises</a>
+          <span class="by">by</span>
+          <span class="author">Elen Buzaré</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780544040540"><a class="highlight" href="https://hardcover.app/books/selected-stories-of-philip-k-dick">Selected Stories of Philip K. Dick</a>
+          <span class="by">by</span>
+          <span class="author">Philip K. Dick</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781784709921"><a class="highlight" href="https://hardcover.app/books/waypoints-2022">Waypoints</a>
+          <span class="by">by</span>
+          <span class="author">Robert Martineau</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781892005281"><a class="highlight" href="https://hardcover.app/books/nonviolent-communication-a-language-of-life">Nonviolent Communication: A Language of Life</a>
+          <span class="by">by</span>
+          <span class="author">Marshall B. Rosenberg</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781452171470"><a class="highlight" href="https://hardcover.app/books/do-fly-find-your-way-make-a-living-be-your-best-self">Do Fly: Find Your Way. Make a Living. Be Your Best Self.</a>
+          <span class="by">by</span>
+          <span class="author">Gavin Strange</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780385544412"><a class="highlight" href="https://hardcover.app/books/sandworm">Sandworm: A New Era of Cyberwar and the Hunt for the Kremlin's Most Dangerous Hackers</a>
+          <span class="by">by</span>
+          <span class="author">Andy Greenberg</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781787134652"><a class="highlight" href="https://hardcover.app/books/super-sourdough">Super Sourdough</a>
+          <span class="by">by</span>
+          <span class="author">James   Morton</span>
+        </li>
+        <li class="book" data-rating="4.5" data-isbn="9780340960196"><a class="highlight" href="https://hardcover.app/books/dune">Dune</a>
+          <span class="by">by</span>
+          <span class="author">Frank Herbert</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/intuitive-fasting">Intuitive Fasting: The Flexible Four-Week Intermittent Fasting Plan to Recharge Your Metabolism and Renew Your Health</a>
+          <span class="by">by</span>
+          <span class="author">Dr. Will Cole</span><span class="author">Gwyneth Paltrow - introduction</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780141034591"><a class="highlight" href="https://hardcover.app/books/the-black-swan">The Black Swan</a>
+          <span class="by">by</span>
+          <span class="author">Nassim Nicholas Taleb</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780760365922"><a class="highlight" href="https://hardcover.app/books/houseplants-a-guide-to-choosing-and-caring-for-indoor-plants">Houseplants: A Guide to Choosing and Caring for Indoor Plants</a>
+          <span class="by">by</span>
+          <span class="author">Lisa Eldred Steinkopf</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781465495426"><a class="highlight" href="https://hardcover.app/books/how-not-to-kill-your-houseplant">How Not to Kill Your Houseplant: Survival Tips for the Horticulturally Challenged</a>
+          <span class="by">by</span>
+          <span class="author">Veronica Peerless</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781473630819"><a class="highlight" href="https://hardcover.app/books/the-secret-lives-of-colour">The Secret Lives of Colour</a>
+          <span class="by">by</span>
+          <span class="author">Kassia St. Clair</span>
+        </li>
+      </ul>
+      <h2>2020</h2>
+      <ul>
+        <li class="book" data-rating="3" data-isbn="9780099448754"><a class="highlight" href="https://hardcover.app/books/the-elephant-vanishes">The Elephant Vanishes</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780307593313"><a class="highlight" href="https://hardcover.app/books/1q84">1Q84</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781934964385"><a class="highlight" href="https://hardcover.app/books/scott-pilgrims-finest-hour">Scott Pilgrim Vol. 6: Scott Pilgrim's Finest Hour</a>
+          <span class="by">by</span>
+          <span class="author">Bryan Lee O’Malley</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781934964101"><a class="highlight" href="https://hardcover.app/books/scott-pilgrim-vs-the-universe">Scott Pilgrim Vol. 5: Scott Pilgrim vs. the Universe</a>
+          <span class="by">by</span>
+          <span class="author">Bryan Lee O’Malley</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781932664492"><a class="highlight" href="https://hardcover.app/books/scott-pilgrim-vol-4">Scott Pilgrim Vol. 4: Scott Pilgrim Gets It Together</a>
+          <span class="by">by</span>
+          <span class="author">Bryan Lee O’Malley</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781932664225"><a class="highlight" href="https://hardcover.app/books/scott-pilgrim-vol-3">Scott Pilgrim Vol. 3: Scott Pilgrim &amp; The Infinite Sadness</a>
+          <span class="by">by</span>
+          <span class="author">Bryan Lee O’Malley</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781910620618"><a class="highlight" href="https://hardcover.app/books/americana-2019">Americana</a>
+          <span class="by">by</span>
+          <span class="author">Luke Healy</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781932664126"><a class="highlight" href="https://hardcover.app/books/scott-pilgrim-vol-2">Scott Pilgrim Vol. 2: Scott Pilgrim vs. The World</a>
+          <span class="by">by</span>
+          <span class="author">Bryan Lee O’Malley</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781932664089"><a class="highlight" href="https://hardcover.app/books/scott-pilgrim-vol-1-scott-pilgrims-precious-little-life-2004">Scott Pilgrim Vol. 1: Scott Pilgrim's Precious Little Life</a>
+          <span class="by">by</span>
+          <span class="author">Bryan Lee O’Malley</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780321503626"><a class="highlight" href="https://hardcover.app/books/growing-object-oriented-software-guided-by-tests">Growing Object-oriented Software, Guided by Tests</a>
+          <span class="by">by</span>
+          <span class="author">Nat Pryce</span><span class="author">Steve Freeman</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781633690196"><a class="highlight" href="https://hardcover.app/books/on-emotional-intelligence">On Emotional Intelligence</a>
+          <span class="by">by</span>
+          <span class="author">Harvard Business Review</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780062258540"><a class="highlight" href="https://hardcover.app/books/thinking">Thinking</a>
+          <span class="by">edited by</span>
+          <span class="author">John Brockman</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781591843160"><a class="highlight" href="https://hardcover.app/books/linchpin">Linchpin: Are You Indispensable?</a>
+          <span class="by">by</span>
+          <span class="author">Seth Godin</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781846275081"><a class="highlight" href="https://hardcover.app/books/strange-weather-in-tokyo">Strange Weather in Tokyo</a>
+          <span class="by">by</span>
+          <span class="author">Hiromi Kawakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="0224096281"><a class="highlight" href="https://hardcover.app/books/the-gigantic-beard-that-was-evil">The Gigantic Beard That Was Evil</a>
+          <span class="by">by</span>
+          <span class="author">Stephen    Collins</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/atomic-habits">Atomic habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones</a>
+          <span class="by">by</span>
+          <span class="author">James Clear</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781491973899"><a class="highlight" href="https://hardcover.app/books/the-managers-path">The Manager's Path: A Guide for Tech Leaders Navigating Growth and Change</a>
+          <span class="by">by</span>
+          <span class="author">Camille Fournier</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781401229696"><a class="highlight" href="https://hardcover.app/books/daytripper">Daytripper</a>
+          <span class="by">by</span>
+          <span class="author">Fábio Moon</span><span class="author">Gabriel Bá</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780312863555"><a class="highlight" href="https://hardcover.app/books/the-moon-is-a-harsh-mistress">The Moon Is a Harsh Mistress</a>
+          <span class="by">by</span>
+          <span class="author">Robert A. Heinlein</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781782116820"><a class="highlight" href="https://hardcover.app/books/reasons-to-stay-alive">Reasons to Stay Alive</a>
+          <span class="by">by</span>
+          <span class="author">Matt Haig</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781789725643"><a class="highlight" href="https://hardcover.app/books/haarkon-adventures">Haarkon Adventures: Japan</a>
+          <span class="by">by</span>
+          <span class="author">India Hobson</span><span class="author">Magnus Edmondson</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781782835509"><a class="highlight" href="https://hardcover.app/books/lives-of-the-stoics">Lives of the Stoics: The Art of Living from Zeno to Marcus Aurelius</a>
+          <span class="by">by</span>
+          <span class="author">Ryan Holiday</span><span class="author">Stephen Hanselman</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781472968081"><a class="highlight" href="https://hardcover.app/books/the-lost-art-of-running-a-journey-to-rediscover-the-forgotten-essence-of-human-movement">The Lost Art of Running: A Journey to Rediscover the Forgotten Essence of Human Movement</a>
+          <span class="by">by</span>
+          <span class="author">Shane Benzie</span><span class="author">Tim  Major</span>
+        </li>
+      </ul>
+      <h2>2019</h2>
+      <ul>
+        <li class="book" data-rating="4" data-isbn="9780008117498"><a class="highlight" href="https://hardcover.app/books/foundation">Foundation</a>
+          <span class="by">by</span>
+          <span class="author">Isaac Asimov</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780552779180"><a class="highlight" href="https://hardcover.app/books/french-children-dont-throw-food">French Children Don't Throw Food</a>
+          <span class="by">by</span>
+          <span class="author">Pamela Druckerman</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/city-quitters-an-exploration-of-post-urban-life">City Quitters: An Exploration of Post-Urban Life</a>
+          <span class="by">by</span>
+          <span class="author">Karen Rosenkranz</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781594488849"><a class="highlight" href="https://hardcover.app/books/drive-the-surprising-truth-about-what-motivates-us">Drive: The Surprising Truth About What Motivates Us</a>
+          <span class="by">by</span>
+          <span class="author">Daniel H. Pink</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780525427575"><a class="highlight" href="https://hardcover.app/books/enlightenment-now">Enlightenment Now: The Case for Reason, Science, Humanism, and Progress</a>
+          <span class="by">by</span>
+          <span class="author">Steven Pinker</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780141981802"><a class="highlight" href="https://hardcover.app/books/life-30">Life 3.0: Being Human in the Age of Artificial Intelligence</a>
+          <span class="by">by</span>
+          <span class="author">Max Tegmark</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780552997041"><a class="highlight" href="https://hardcover.app/books/a-short-history-of-nearly-everything">A Short History of Nearly Everything</a>
+          <span class="by">by</span>
+          <span class="author">Bill Bryson</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781783350513"><a class="highlight" href="https://hardcover.app/books/doing-good-better">Doing Good Better: How Effective Altruism Can Help You Make a Difference</a>
+          <span class="by">by</span>
+          <span class="author">William MacAskill</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780307952202"><a class="highlight" href="https://hardcover.app/books/finding-ultra">Finding Ultra: Rejecting Middle Age, Becoming One of the World's Fittest Men, and Discovering Myself</a>
+          <span class="by">by</span>
+          <span class="author">Rich Roll</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780525533344"><a class="highlight" href="https://hardcover.app/books/the-bullet-journal-method">The Bullet Journal Method</a>
+          <span class="by">by</span>
+          <span class="author">Ryder Carroll</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780596518387"><a class="highlight" href="https://hardcover.app/books/apprenticeship-patterns">Apprenticeship Patterns</a>
+          <span class="by">by</span>
+          <span class="author">Adewale Oshineye</span><span class="author">Dave Hoover</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9782374951232"><a class="highlight" href="https://hardcover.app/books/binge-watching-london">Binge Watching London</a>
+          <span class="by">by</span>
+          <span class="author">Marion Miclet</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9782374950969"><a class="highlight" href="https://hardcover.app/books/binge-watching-new-york">Binge Watching New York</a>
+          <span class="by">by</span>
+          <span class="author">Marion Miclet</span>
+        </li>
+      </ul>
+      <h2>2018</h2>
+      <ul>
+        <li class="book" data-rating="3"><a class="highlight" href="https://hardcover.app/books/homo-deus">Homo Deus: A Brief History of Tomorrow</a>
+          <span class="by">by</span>
+          <span class="author">Yuval Noah Harari</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781408833407"><a class="highlight" href="https://hardcover.app/books/eat-and-run-my-unlikely-journey-to-ultramarathon-greatness-2012">Eat and Run: My Unlikely Journey to Ultramarathon Greatness</a>
+          <span class="by">by</span>
+          <span class="author">Steve Friedman Scott Jurek</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/suggestible-you">Suggestible You</a>
+          <span class="by">by</span>
+          <span class="author">Erik Vance</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9789724617909"><a class="highlight" href="https://hardcover.app/books/blind-willow-sleeping-woman">Blind Willow, Sleeping Woman</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/make-bootstrapper-s-handbook-building-startups-the-indie-way">MAKE</a>
+          <span class="by">by</span>
+          <span class="author">Pieter Levels</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780241968093"><a class="highlight" href="https://hardcover.app/books/the-man-in-the-high-castle">The Man in the High Castle</a>
+          <span class="by">by</span>
+          <span class="author">Philip K. Dick</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780062301239"><a class="highlight" href="https://hardcover.app/books/elon-musk">Elon Musk: Tesla, SpaceX, and the Quest for a Fantastic Future</a>
+          <span class="by">by</span>
+          <span class="author">Ashlee Vance</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780670014668"><a class="highlight" href="https://hardcover.app/books/thanks-for-the-feedback">Thanks for the Feedback: The Science and Art of Receiving Feedback Well</a>
+          <span class="by">by</span>
+          <span class="author">Sheila Heen</span><span class="author">Douglas Stone</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780749305772"><a class="highlight" href="https://hardcover.app/books/the-quick-and-easy-way-to-effective-speaking-1962">The Quick And Easy Way To Effective Speaking</a>
+          <span class="by">by</span>
+          <span class="author">Dale Carnegie</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781594861994"><a class="highlight" href="https://hardcover.app/books/marathon-the-ultimate-training-guide">Marathon: The Ultimate Training Guide</a>
+          <span class="by">by</span>
+          <span class="author">Hal Higdon</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780099322610"><a class="highlight" href="https://hardcover.app/books/zen-and-the-art-of-motorcycle-maintenance">Zen and the Art of Motorcycle Maintenance: An Inquiry into Values</a>
+          <span class="by">by</span>
+          <span class="author">Robert M. Pirsig</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780062429674"><a class="highlight" href="https://hardcover.app/books/stealing-fire">Stealing Fire: How Silicon Valley, the Navy SEALs, and Maverick Scientists Are Revolutionizing the Way We Live and Work</a>
+          <span class="by">by</span>
+          <span class="author">Steven Kotler</span><span class="author">Jamie Wheal</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780882681047"><a class="highlight" href="https://hardcover.app/books/do-you-really-need-eyeglasses">Do You Really Need Eyeglasses?</a>
+          <span class="by">by</span>
+          <span class="author">Marilyn B. Rosanes-Berrett</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781941815199"><a class="highlight" href="https://hardcover.app/books/kinfolk-volume-18">Kinfolk Volume 18: The Design Issue</a>
+          <span class="by">by</span>
+          <span class="author">Nathan Williams</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780062414854"><a class="highlight" href="https://hardcover.app/books/the-happiness-project">The Happiness Project: Or, Why I Spent a Year Trying to Sing in the Morning, Clean My Closets, Fight Right, Read Aristotle, and Generally Have More Fun</a>
+          <span class="by">by</span>
+          <span class="author">Gretchen Rubin</span>
+        </li>
+        <li class="book" data-rating="0" data-isbn="9780143037538"><a class="highlight" href="https://hardcover.app/books/symposium-380">Symposium</a>
+          <span class="by">by</span>
+          <span class="author">Plato</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781594206276"><a class="highlight" href="https://hardcover.app/books/modern-romance">Modern Romance</a>
+          <span class="by">by</span>
+          <span class="author">Aziz Ansari</span><span class="author">Eric Klinenberg</span>
+        </li>
+        <li class="book" data-rating="0" data-isbn="9781838039509"><a class="highlight" href="https://hardcover.app/books/whys-poignant-guide-to-ruby">Why's (Poignant) Guide to Ruby</a>
+          <span class="by">by</span>
+          <span class="author">Why The Lucky Stiff</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780062499974"><a class="highlight" href="https://hardcover.app/books/endure">Endure</a>
+          <span class="by">by</span>
+          <span class="author">Alex  Hutchinson</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780884271789"><a class="highlight" href="https://hardcover.app/books/the-goal-a-process-of-ongoing-improvement">The Goal: A Process of Ongoing Improvement</a>
+          <span class="by">by</span>
+          <span class="author">Jeff Cox</span><span class="author">Eliyahu M. Goldratt</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/sapiens">Sapiens: A Brief History of Humankind</a>
+          <span class="by">by</span>
+          <span class="author">Yuval Noah Harari</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780140449334"><a class="highlight" href="https://hardcover.app/books/meditations">Meditations</a>
+          <span class="by">by</span>
+          <span class="author">Marcus Aurelius</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780062045874"><a class="highlight" href="https://hardcover.app/books/good-to-great-2001">Good to Great</a>
+          <span class="by">by</span>
+          <span class="author">James C. Collins</span>
+        </li>
+      </ul>
+      <h2>2017</h2>
+      <ul>
+        <li class="book" data-rating="3" data-isbn="9781591843573"><a class="highlight" href="https://hardcover.app/books/hacking-work-breaking-stupid-rules-for-smart-results">Hacking Work: Breaking Stupid Rules for Smart Results</a>
+          <span class="by">by</span>
+          <span class="author">Bill Jensen</span><span class="author">Josh Klein</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781202221776"><a class="highlight" href="https://hardcover.app/books/the-daily-stoic">The Daily Stoic: 366 Meditations on Wisdom, Perseverance, and the Art of Living</a>
+          <span class="by">by</span>
+          <span class="author">Ryan Holiday</span><span class="author">Stephen Hanselman</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780596522698"><a class="highlight" href="https://hardcover.app/books/97-things-every-software-architect-should-know">97 things every software architect should know</a>
+          <span class="by">by</span>
+          <span class="author">Richard Monson-Haefel</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780434023110"><a class="highlight" href="https://hardcover.app/books/the-four-dimensional-human">The Four-Dimensional Human: Ways of Being in the Digital World</a>
+          <span class="by">by</span>
+          <span class="author">Laurence Scott</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781495974885"><a class="highlight" href="https://hardcover.app/books/pretty-good-number-one">Pretty Good Number One</a>
+          <span class="by">by</span>
+          <span class="author">Matthew Amster-Burton</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/the-obstacle-is-the-way">The Obstacle is the Way: The Timeless Art of Turning Adversity to Advantage</a>
+          <span class="by">by</span>
+          <span class="author">Ryan Holiday</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/the-subtle-art-of-not-giving-a-f-ck">The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life</a>
+          <span class="by">by</span>
+          <span class="author">Mark Manson</span>
+        </li>
+        <li class="book" data-rating="3"><a class="highlight" href="https://hardcover.app/books/a-pratica-do-poder-do-agora">A Prática do Poder do Agora</a>
+          <span class="by">by</span>
+          <span class="author">Eckhart Tolle</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781591844563"><a class="highlight" href="https://hardcover.app/books/the-charisma-myth">The Charisma Myth: How Anyone Can Master the Art and Science of Personal Magnetism</a>
+          <span class="by">by</span>
+          <span class="author">Olivia Fox Cabane</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780241145470"><a class="highlight" href="https://hardcover.app/books/the-course-of-love">The Course of Love</a>
+          <span class="by">by</span>
+          <span class="author">Alain de Botton</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781585424801"><a class="highlight" href="https://hardcover.app/books/ultramarathon-man">Ultramarathon Man: Confessions of an All-Night Runner</a>
+          <span class="by">by</span>
+          <span class="author">Dean Karnazes</span>
+        </li>
+      </ul>
+      <h2>2016</h2>
+      <ul>
+        <li class="book" data-rating="4" data-isbn="9781607747307"><a class="highlight" href="https://hardcover.app/books/the-life-changing-magic-of-tidying-up-2010">The Life Changing Magic of Tidying Up</a>
+          <span class="by">by</span>
+          <span class="author">Marie Kondo</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780571227679"><a class="highlight" href="https://hardcover.app/books/lord-of-the-flies">Lord of the Flies</a>
+          <span class="by">by</span>
+          <span class="author">William Golding</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780060929879"><a class="highlight" href="https://hardcover.app/books/brave-new-world">Brave New World</a>
+          <span class="by">by</span>
+          <span class="author">Aldous Huxley</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780099448785"><a class="highlight" href="https://hardcover.app/books/hard-boiled-wonderland">Hard-Boiled Wonderland and the End of the World</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780195374612"><a class="highlight" href="https://hardcover.app/books/a-guide-to-the-good-life-2008">A Guide to the Good Life</a>
+          <span class="by">by</span>
+          <span class="author">William B. Irvine</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781590304488"><a class="highlight" href="https://hardcover.app/books/the-art-of-peace">The Art of Peace</a>
+          <span class="by">by</span>
+          <span class="author">Morihei Ueshiba</span>
+        </li>
+        <li class="book" data-rating="0" data-isbn="9781101651186"><a class="highlight" href="https://hardcover.app/books/on-the-shortness-of-life">On the Shortness of Life</a>
+          <span class="by">by</span>
+          <span class="author">Seneca</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9789722332255"><a class="highlight" href="https://hardcover.app/books/o-cavaleiro-da-armadura-enferrujada">O Cavaleiro da Armadura Enferrujada</a>
+          <span class="by">by</span>
+          <span class="author">Robert Fisher</span>
+        </li>
+        <li class="book" data-rating="5"><a class="highlight" href="https://hardcover.app/books/radical-focus">Radical Focus</a>
+          <span class="by">by</span>
+          <span class="author">Christina Wodtke</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9789724616926"><a class="highlight" href="https://hardcover.app/books/the-wind-up-bird-chronicle">The Wind-Up Bird Chronicle</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780374275631"><a class="highlight" href="https://hardcover.app/books/thinking-fast-and-slow">Thinking, Fast and Slow</a>
+          <span class="by">by</span>
+          <span class="author">Daniel Kahneman</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781411673366"><a class="highlight" href="https://hardcover.app/books/how-to-be-a-3-man-winning-the-heart-of-the-woman-of-your-dreams">How To Be A 3% Man, Winning The Heart Of The Woman Of Your Dreams</a>
+          <span class="by">by</span>
+          <span class="author">Corey Wayne</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780691144054"><a class="highlight" href="https://hardcover.app/books/the-new-york-nobody-knows">The New York Nobody Knows: Walking 6,000 Miles in the City</a>
+          <span class="by">by</span>
+          <span class="author">William B. Helmreich</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780451524935"><a class="highlight" href="https://hardcover.app/books/1984">1984</a>
+          <span class="by">by</span>
+          <span class="author">George Orwell</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780262527804"><a class="highlight" href="https://hardcover.app/books/the-technological-singularity">The Technological Singularity</a>
+          <span class="by">by</span>
+          <span class="author">Murray Shanahan</span>
+        </li>
+      </ul>
+      <h2>2015</h2>
+      <ul>
+        <li class="book" data-rating="4" data-isbn="9781623365189"><a class="highlight" href="https://hardcover.app/books/the-bulletproof-diet">The Bulletproof Diet: Lose up to a Pound a Day, Reclaim Energy and Focus, Upgrade Your Life</a>
+          <span class="by">by</span>
+          <span class="author">Dave Asprey</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780099448471"><a class="highlight" href="https://hardcover.app/books/sputnik-sweetheart">Sputnik Sweetheart</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9788579623752"><a class="highlight" href="https://hardcover.app/books/sleep-1987">Sleep</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780141184388"><a class="highlight" href="https://hardcover.app/books/down-and-out-in-paris-and-london">Down and Out in Paris and London</a>
+          <span class="by">by</span>
+          <span class="author">George Orwell</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780553385533"><a class="highlight" href="https://hardcover.app/books/full-dark-house">Full Dark House</a>
+          <span class="by">by</span>
+          <span class="author">Christopher Fowler</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780375704024"><a class="highlight" href="https://hardcover.app/books/norwegian-wood">Norwegian Wood</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780500273586"><a class="highlight" href="https://hardcover.app/books/design-for-the-real-world">Design for the Real World</a>
+          <span class="by">by</span>
+          <span class="author">Victor Papanek</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780007369867"><a class="highlight" href="https://hardcover.app/books/how-to-talk-to-anyone">How to Talk to Anyone: 92 Little Tricks for Big Success in Relationships</a>
+          <span class="by">by</span>
+          <span class="author">Leil Lowndes</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/the-science-of-interstellar">The Science of Interstellar</a>
+          <span class="by">by</span>
+          <span class="author">Kip S. Thorne</span><span class="author">Christopher J. Nolan</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780321513830"><a class="highlight" href="https://hardcover.app/books/the-mythical-man-month-essays-on-software-engineering">The Mythical Man-Month: Essays on Software Engineering</a>
+          <span class="by">by</span>
+          <span class="author">Frederick P. Brooks Jr.</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780307278739"><a class="highlight" href="https://hardcover.app/books/after-dark">After Dark</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780817936921"><a class="highlight" href="https://hardcover.app/books/courage-under-fire-testing-epictetuss-doctrines-in-a-laboratory-of-human-behavior">Courage Under Fire: Testing Epictetus's Doctrines in a Laboratory of Human Behavior</a>
+          <span class="by">by</span>
+          <span class="author">James B. Stockdale</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780385354301"><a class="highlight" href="https://hardcover.app/books/the-strange-library">The Strange Library</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+      </ul>
+      <h2>2014</h2>
+      <ul>
+        <li class="book" data-rating="4" data-isbn="9780307397379"><a class="highlight" href="https://hardcover.app/books/what-i-talk-about-when-i-talk-about-running">What I Talk About When I Talk About Running</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780486290300"><a class="highlight" href="https://hardcover.app/books/the-metamorphosis-and-other-stories">The Metamorphosis and Other Stories</a>
+          <span class="by">by</span>
+          <span class="author">Franz Kafka</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9781376447460"><a class="highlight" href="https://hardcover.app/books/walden">Walden</a>
+          <span class="by">by</span>
+          <span class="author">Henry David Thoreau</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780738203553"><a class="highlight" href="https://hardcover.app/books/recollections-an-autobiography">Recollections: An Autobiography</a>
+          <span class="by">by</span>
+          <span class="author">Viktor E. Frankl</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781846684227"><a class="highlight" href="https://hardcover.app/books/born-to-run-a-hidden-tribe-superathletes-and-the-greatest-race-the-world-has-never-seen">Born to Run: A Hidden Tribe, Superathletes, and the Greatest Race the World Has Never Seen</a>
+          <span class="by">by</span>
+          <span class="author">Christopher McDougall</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780091906818"><a class="highlight" href="https://hardcover.app/books/how-to-win-friends-and-influence-people">How to Win Friends and Influence People</a>
+          <span class="by">by</span>
+          <span class="author">Dale Carnegie</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9780981162614"><a class="highlight" href="https://hardcover.app/books/the-art-of-war">The Art of War</a>
+          <span class="by">by</span>
+          <span class="author">Sun Tzu</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781908005472"><a class="highlight" href="https://hardcover.app/books/einstein-the-art-of-mindful-cycling">Einstein &amp; The Art of Mindful Cycling: Achieving Balance in the Modern World</a>
+          <span class="by">by</span>
+          <span class="author">Ben Irvine</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781603866033"><a class="highlight" href="https://hardcover.app/books/my-inventions-the-autobiography-of-nikola-tesla">My Inventions: The Autobiography of Nikola Tesla</a>
+          <span class="by">by</span>
+          <span class="author">Nikola Tesla</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780091929114"><a class="highlight" href="https://hardcover.app/books/the-4-hour-work-week">The 4-Hour Work Week: Escape the 9-5, Live Anywhere and Join the New Rich</a>
+          <span class="by">by</span>
+          <span class="author">Timothy Ferriss</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781681951676"><a class="highlight" href="https://hardcover.app/books/flatland">Flatland: A Romance of Many Dimensions</a>
+          <span class="by">by</span>
+          <span class="author">Edwin A. Abbott</span>
+        </li>
+      </ul>
+      <h2>2013</h2>
+      <ul>
+        <li class="book" data-rating="4" data-isbn="0639785381914"><a class="highlight" href="https://hardcover.app/books/a-technique-for-producing-ideas">A Technique for Producing Ideas</a>
+          <span class="by">by</span>
+          <span class="author">Robbie McCallum</span><span class="author">James Webb Young</span>
+        </li>
+        <li class="book" data-rating="3" data-isbn="9789896603151"><a class="highlight" href="https://hardcover.app/books/kafka-on-the-shore">Kafka on the Shore</a>
+          <span class="by">by</span>
+          <span class="author">Haruki Murakami</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780931137075"><a class="highlight" href="https://hardcover.app/books/the-tao-of-programming">The Tao of Programming</a>
+          <span class="by">by</span>
+          <span class="author">Geoffrey James</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9781590304068"><a class="highlight" href="https://hardcover.app/books/weshalb-sie-kein-buddhist-sind">Weshalb Sie kein Buddhist sind</a>
+          <span class="by">by</span>
+          <span class="author">Dzongsar Jamyang Khyentse</span>
+        </li>
+        <li class="book" data-rating="4"><a class="highlight" href="https://hardcover.app/books/siddhartha-3255b18f-ac1b-448b-8e9f-3f55f411d8e4">Siddhartha</a>
+          <span class="by">by</span>
+          <span class="author">Hermann Hesse</span>
+        </li>
+      </ul>
+      <h2>2012</h2>
+      <ul>
+        <li class="book" data-rating="4" data-isbn="9781452101651"><a class="highlight" href="https://hardcover.app/books/beard-2011">Beard</a>
+          <span class="by">by</span>
+          <span class="author">Matthew Rainwaters</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781847672377"><a class="highlight" href="https://hardcover.app/books/the-game-undercover-in-the-secret-society-of-pick-up-artists">The Game: Undercover in the Secret Society of Pick-Up Artists</a>
+          <span class="by">by</span>
+          <span class="author">Neil Strauss</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9784770029164"><a class="highlight" href="https://hardcover.app/books/hagakure">Hagakure:  The Book of the Samurai</a>
+          <span class="by">by</span>
+          <span class="author">Yamamoto Tsunetomo</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780465067107"><a class="highlight" href="https://hardcover.app/books/the-design-of-everyday-things">The Design of Everyday Things</a>
+          <span class="by">by</span>
+          <span class="author">Donald A. Norman</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9781594488016"><a class="highlight" href="https://hardcover.app/books/the-psychopath-test">The Psychopath Test: A Journey Through the Madness Industry</a>
+          <span class="by">by</span>
+          <span class="author">Jon Ronson</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780553582024"><a class="highlight" href="https://hardcover.app/books/a-feast-for-crows">A Feast for Crows</a>
+          <span class="by">by</span>
+          <span class="author">George R.R. Martin</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780307463746"><a class="highlight" href="https://hardcover.app/books/rework">ReWork: Change the Way You Work Forever</a>
+          <span class="by">by</span>
+          <span class="author">David Heinemeier Hansson</span><span class="author">Jason Fried</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780553573428"><a class="highlight" href="https://hardcover.app/books/a-storm-of-swords">A Storm of Swords</a>
+          <span class="by">by</span>
+          <span class="author">George R.R. Martin</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780879804213"><a class="highlight" href="https://hardcover.app/books/the-knight-in-rusty-armor">The Knight in Rusty Armor</a>
+          <span class="by">by</span>
+          <span class="author">Robert Fisher</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780553385953"><a class="highlight" href="https://hardcover.app/books/a-dance-with-dragons">A Dance with Dragons</a>
+          <span class="by">by</span>
+          <span class="author">George R.R. Martin</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780714863481"><a class="highlight" href="https://hardcover.app/books/damn-good-advice-for-people-with-talent">Damn Good Advice</a>
+          <span class="by">by</span>
+          <span class="author">George Lois</span>
+        </li>
+        <li class="book" data-rating="4" data-isbn="9780964729230"><a class="highlight" href="https://hardcover.app/books/the-shack">The Shack</a>
+          <span class="by">by</span>
+          <span class="author">William Paul Young</span>
+        </li>
+      </ul>
+      <h2>2011</h2>
+      <ul>
+        <li class="book" data-rating="5" data-isbn="9780553381696"><a class="highlight" href="https://hardcover.app/books/a-clash-of-kings">A Clash of Kings</a>
+          <span class="by">by</span>
+          <span class="author">George R.R. Martin</span>
+        </li>
+        <li class="book" data-rating="5" data-isbn="9780553588484"><a class="highlight" href="https://hardcover.app/books/a-game-of-thrones">A Game of Thrones</a>
+          <span class="by">by</span>
+          <span class="author">George R.R. Martin</span>
+        </li>
+      </ul>
+      <h2>2004</h2>
+      <ul>
+        <li class="book" data-rating="5" data-isbn="9789721040984"><a class="highlight" href="https://hardcover.app/books/animal-farm">Animal Farm</a>
+          <span class="by">by</span>
+          <span class="author">George Orwell</span>
+        </li>
+      </ul>
+      <section class="footnotes">
+        <p id="fn1"><a class="footnotes__link" href="#r1">[1]</a>
+          Read or listened; audiobooks are great companions for long runs
+          and I find them in some ways superior to paper books.
+        </p>
+      </section>
+    </main>
+    <footer class="footer"><a class="footer__link" href="https://blog.gnclmorais.com">Blog</a>,
+      <a class="footer__link" href="https://github.com/gnclmorais">GitHub</a>,
+      <a class="footer__link" href="https://twitter.com/gnclmorais">Twitter</a><a class="footer__link pull-right" href="https://github.com/gnclmorais/bookshelf">Check out the code</a>
+    </footer>
+  </body>
+</html>
